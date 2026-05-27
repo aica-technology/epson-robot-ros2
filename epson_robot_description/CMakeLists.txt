@@ -4,7 +4,7 @@ project(epson_robot_description)
 find_package(ament_cmake REQUIRED)
 
 install(
-  DIRECTORY models
+  DIRECTORY models urdf_examples
   DESTINATION share/${PROJECT_NAME}
 )
 

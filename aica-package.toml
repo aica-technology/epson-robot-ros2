@@ -1,0 +1,27 @@
+#syntax=ghcr.io/aica-technology/package-builder:v1.6.4
+
+[metadata]
+version = "0.1.0"
+description = """
+This collection contains hardware interface and description packages for Epson robots.
+"""
+
+[metadata.collection]
+name = "collections/epson"
+ros-name = "epson_collection"
+
+[build]
+type = "ros"
+image = "v2.0.6-jazzy"
+
+[build.dependencies]
+"@aica/foss/control-libraries" = "v9.2.0"
+
+[build.packages.description]
+source = "epson_robot_description"
+
+[build.packages.msgs]
+source = "epson_robot_msgs"
+
+[build.packages.control]
+source = "epson_robot_control"

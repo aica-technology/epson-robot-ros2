@@ -1,0 +1,50 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d2ef697..4709a1a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -3,18 +3,28 @@ cmake_minimum_required(VERSION 3.20)
+ 
+ project("RTMCClientLibrary" VERSION 1.1.0)
+ 
++include(GNUInstallDirs)
++
+ set(CMAKE_CXX_STANDARD 11)
+ set(CMAKE_CXX_EXTENSIONS OFF)
+ 
+ find_package(OpenSSL REQUIRED)
+ find_library(TINYXML2_LIBRARY tinyxml2)
+ 
+-link_directories(~/FastDDS/install/fastcdr/lib)
+-link_directories(~/FastDDS/install/fastrtps/lib)
+-link_directories(~/FastDDS/install/foonathan_memory_vendor/lib)
++link_directories(/opt/ros/jazzy/lib/)
+ 
+ message(STATUS "Configuring RTMCClientLibrary...")
+ 
+ add_library(rtmcclient SHARED src/DDSCommunicationPubSubTypes.cxx src/DDSCommunication.cxx src/rtmc_client.cpp src/DDSCommunicationCore.cxx src/rb_weight_inertia_param.cpp src/dataformat_converter.cpp)
+-target_include_directories(rtmcclient PRIVATE ~/FastDDS/install/fastcdr/include ~/FastDDS/install/fastrtps/include ${CMAKE_CURRENT_SOURCE_DIR}/include)
+-target_link_libraries(rtmcclient PRIVATE libfastcdr.a libfastrtps.a libfoonathan_memory-0.7.3.a OpenSSL::SSL OpenSSL::Crypto ${TINYXML2_LIBRARY})
++target_include_directories(rtmcclient PRIVATE /opt/ros/jazzy/include/fastcdr /opt/ros/jazzy/include/fastrtps ${CMAKE_CURRENT_SOURCE_DIR}/include)
++target_link_libraries(rtmcclient PRIVATE libfastcdr.so libfastrtps.so libfoonathan_memory-0.7.3.a OpenSSL::SSL OpenSSL::Crypto ${TINYXML2_LIBRARY})
++
++install(TARGETS rtmcclient
++	LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
++	ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
++	RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
++)
++
++install(DIRECTORY include/
++	DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
++)
+diff --git a/include/rtmc/dataformat_converter.h b/include/rtmc/dataformat_converter.h
+index 7b4b2bf..3472f33 100644
+--- a/include/rtmc/dataformat_converter.h
++++ b/include/rtmc/dataformat_converter.h
+@@ -15,6 +15,7 @@
+ */
+ #include <vector>
+ #include <string>
++#include <cstdint>
+ 
+ using namespace std;
+ 

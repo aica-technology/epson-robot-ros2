@@ -13,6 +13,15 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+include(FetchContent)
+FetchContent_Declare(
+  rtmc
+  GIT_REPOSITORY  https://github.com/Epson-Robots/rtmc-client-library.git
+  GIT_TAG         1.1.0
+  PATCH_COMMAND   git apply ${CMAKE_CURRENT_SOURCE_DIR}/rtmc.patch
+)
+FetchContent_MakeAvailable(rtmc)
+
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(hardware_interface REQUIRED)
@@ -25,12 +34,13 @@ add_library(epson_robot_hardware_interface
   src/epson_robot_hardware_interface.cpp
 )
 
-target_link_libraries(epson_robot_hardware_interface ~/rtmc-client-library/build/librtmcclient.so)
+target_link_libraries(epson_robot_hardware_interface rtmcclient)
 target_include_directories(epson_robot_hardware_interface
                             PRIVATE
                             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-                            $<INSTALL_INTERFACE:include> 
-                            ~/rtmc-client-library/include)
+                            $<INSTALL_INTERFACE:include>
+                            ${rtmc_SOURCE_DIR}/include
+)
 
 
 ament_target_dependencies(epson_robot_hardware_interface
